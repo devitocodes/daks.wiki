@@ -86,10 +86,10 @@ spec:
         ports:
         - containerPort: 80
 ```
-This will setup a kubernetes cluster with one Dask scheduler node with an open port 8786 to the world, and 10 workers that will connect to this scheduler automatically. 
-7. Apply the kubernetes configuration: `kubectl apply -f dask-cluster.yaml`
-8. Find the IP address of the scheduler service: `kubectl get services` (the one we are interested in is the public IP of the LoadBalancer)
-9. Fire up another container from the `Devito-base` image we created earlier (I use `docker-compose up devito` but this container could be fired in Azure or anywhere).
-10. Open up the Devito Dask tutorial in a Jupyter notebook inside this container (the docker-compose setup in Devito makes this easy). 
-11. In cell 5 of the notebook, replace the line `cluster = LocalCluster(n_workers=nsources, death_timeout=600)` with `client = Client('51.11.43.137:8786')`, where `51.11.43.137` is the IP of the scheduler we found in step 8. 
-12. Run all cells in the notebook. This notebook is now running its heavy functions on the kubernetes cluster we created. 
+This will setup a kubernetes cluster with one Dask scheduler node with an open port 8786 to the world, and 10 workers that will connect to this scheduler automatically.  
+7. Apply the kubernetes configuration: `kubectl apply -f dask-cluster.yaml`  
+8. Find the IP address of the scheduler service: `kubectl get services` (the one we are interested in is the public IP of the LoadBalancer)  
+9. Fire up another container from the `Devito-base` image we created earlier (I use `docker-compose up devito` but this container could be fired in Azure or anywhere).  
+10. Open up the Devito Dask tutorial in a Jupyter notebook inside this container (the docker-compose setup in Devito makes this easy).    
+11. In cell 5 of the notebook, replace the line `cluster = LocalCluster(n_workers=nsources, death_timeout=600)` with `client = Client('51.11.43.137:8786')`, where `51.11.43.137` is the IP of the scheduler we found in step 8.  
+12. Run all cells in the notebook. This notebook is now running its heavy functions on the kubernetes cluster we created.   
